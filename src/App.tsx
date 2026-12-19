@@ -50,7 +50,7 @@ function App() {
   )
 
   useEffect(() => {
-    document.documentElement.dataset.theme = localStorage.getItem('adaptix_theme') === 'light' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = localStorage.getItem('adaptix_theme') === 'dark' ? 'dark' : 'light'
   }, [])
 
   useEffect(() => {
@@ -169,7 +169,7 @@ function Shell({ role, onLogout }: { role: 'super_admin' | 'company_admin'; onLo
   const [collapsed, setCollapsed] = useState(false)
   const [demo, setDemo] = useState(true)
   const [theme, setTheme] = useState<'dark' | 'light'>(() =>
-    localStorage.getItem('adaptix_theme') === 'light' ? 'light' : 'dark'
+    localStorage.getItem('adaptix_theme') === 'dark' ? 'dark' : 'light'
   )
   const visibleNav = role === 'super_admin' ? nav : nav.filter(([, path]) => path !== 'platform')
   useEffect(() => {
