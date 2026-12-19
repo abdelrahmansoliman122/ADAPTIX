@@ -73,3 +73,78 @@ html[data-theme="light"] .step-list .active{color:#1c293c}
 html[data-theme="light"] .empty-state{color:#718096}
 html[data-theme="light"] .login-brand span{color:#68768c}
 @media(max-width:640px){.theme-toggle{width:34px;padding:0;justify-content:center}.theme-toggle span{display:none}}
+.login-header{position:absolute;z-index:2;left:36px;right:36px;top:24px;display:flex;align-items:center;justify-content:space-between}
+.login-header .login-brand{position:static}
+.login-theme-toggle{height:34px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);padding:0 10px;display:flex;align-items:center;gap:7px;font-size:10px;font-weight:600;box-shadow:0 4px 14px #0000000a}
+.login-theme-toggle:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.login-card{animation:login-card-in .55s cubic-bezier(.2,.8,.2,1) both}
+.account-switch button{transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+.account-switch button:hover{transform:translateY(-1px)}
+.login-side{padding:90px 5% 28px;gap:0;overflow:hidden}
+.story-copy{width:min(520px,100%);animation:story-enter .45s ease both}
+.story-eyebrow{display:flex;align-items:center;gap:7px;color:var(--cyan);font-size:9px;font-weight:700;letter-spacing:1.5px}
+.story-copy h2{color:#edf2fb;font-family:'Manrope';font-size:clamp(23px,2.4vw,32px);line-height:1.22;letter-spacing:-.7px;margin:12px 0 8px}
+.story-copy p{max-width:480px;color:#aab6c9;font-size:12px;line-height:1.75;margin:0}
+.story-visual{width:min(520px,100%);margin-top:20px;border:1px solid #293953;border-radius:14px;background:linear-gradient(145deg,#111c2e,#0c1423 72%);box-shadow:0 24px 65px #03071270;overflow:hidden;animation:story-enter .6s .08s ease both}
+.visual-top{height:36px;padding:0 13px;border-bottom:1px solid #202d43;display:flex;justify-content:space-between;align-items:center;color:#76859d;font-size:8px;font-weight:700;letter-spacing:1px}
+.visual-top span:first-child{display:flex;align-items:center;gap:6px;color:#a8b7cc}
+.visual-top i,.insight-live{width:6px;height:6px;border-radius:50%;background:#48d2a4;box-shadow:0 0 10px #48d2a488}
+.network-art{height:218px;position:relative;background-image:radial-gradient(#25344b 1px,transparent 1px);background-size:18px 18px}
+.network-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.route{fill:none;stroke:#3d6b87;stroke-width:1.4;stroke-dasharray:5 6;opacity:.8}
+.route-one,.route-three{animation:route-flow 13s linear infinite}
+.route-two,.route-four{animation:route-flow 15s linear infinite reverse}
+.network-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:98px;height:98px;border-radius:50%;background:radial-gradient(circle,#1d4c65,#14263a 72%);border:1px solid #4385a3;color:#8ce0ff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 8px #18344b55,0 0 35px #33b2df26;animation:hub-glow 3.2s ease-in-out infinite}
+.network-hub span{font-family:'Manrope';font-size:9px;font-weight:700;margin-top:3px;letter-spacing:.7px}
+.network-hub small{font-size:6px;color:#8fa4ba;margin-top:2px;letter-spacing:.8px}
+.network-node{position:absolute;width:127px;min-height:47px;border:1px solid #263850;border-radius:8px;background:#111d2eeb;padding:7px 8px 7px 31px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 8px 18px #02071155;animation:node-float 4s ease-in-out infinite}
+.network-node b{font-size:8px;color:#e3eaf5}
+.network-node small{font-size:7px;color:#8fa0b8;margin-top:2px}
+.node-icon{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:17px;height:17px;border-radius:5px;background:#14364a;color:#71d5fa;display:grid;place-items:center}
+.node-demand{left:4%;top:11%}.node-inventory{right:4%;top:11%;animation-delay:.7s}.node-supplier{left:4%;bottom:10%;animation-delay:1.2s}.node-logistics{right:4%;bottom:10%;animation-delay:1.8s}
+.node-inventory .node-icon{background:#20334f;color:#96b1ff}.node-supplier .node-icon{background:#30284c;color:#b9a7ff}.node-logistics .node-icon{background:#173d35;color:#72d7b6}
+.visual-insight{height:53px;border-top:1px solid #202d43;background:#101a2a;display:flex;align-items:center;gap:9px;padding:0 12px}
+.insight-glyph{width:27px;height:27px;border-radius:7px;background:#18384b;color:#81d9fa;display:grid;place-items:center}
+.visual-insight>div:nth-child(2){display:flex;flex-direction:column;gap:3px}
+.visual-insight strong{font-size:8px;letter-spacing:.7px;color:#a8b8ce}
+.visual-insight span{font-family:'Manrope';font-size:12px;color:#edf4fc}
+.visual-insight span i{font-family:'DM Sans';font-style:normal;font-size:8px;font-weight:400;color:#8e9db3;margin-left:3px}
+.visual-insight .insight-live{width:auto;height:auto;margin-left:auto;background:transparent;box-shadow:none;color:#58c99f;font-family:'DM Sans';font-size:7px;font-weight:700;letter-spacing:1px}
+.story-controls{width:min(520px,100%);display:flex;align-items:center;gap:6px;margin-top:12px}
+.story-controls button{width:30px;height:18px;border:0;background:transparent;padding:7px 0;cursor:pointer}
+.story-controls button span{display:block;width:100%;height:2px;border-radius:4px;background:#384960;transition:background .25s,transform .25s}
+.story-controls button.active span{background:#60c8ec;transform:scaleY(1.7)}
+.story-controls>span{margin-left:auto;color:#8492a8;font-size:8px;letter-spacing:.5px}
+html[data-theme="light"] .story-copy h2{color:#1c293c}
+html[data-theme="light"] .story-copy p{color:#596a82}
+html[data-theme="light"] .story-visual{border-color:#d6e4ed;background:linear-gradient(145deg,#fff,#f2f8fc 72%);box-shadow:0 20px 55px #30476016}
+html[data-theme="light"] .visual-top{border-color:#e4ebf2;color:#718096}
+html[data-theme="light"] .visual-top span:first-child{color:#52647e}
+html[data-theme="light"] .network-art{background-image:radial-gradient(#d9e5ed 1px,transparent 1px)}
+html[data-theme="light"] .route{stroke:#71adc8}
+html[data-theme="light"] .network-hub{background:radial-gradient(circle,#e5f7fc,#d7eaf3 72%);border-color:#83c0d8;color:#087eae;box-shadow:0 0 0 8px #dceef655,0 0 35px #33b2df22}
+html[data-theme="light"] .network-hub small{color:#617e94}
+html[data-theme="light"] .network-node{border-color:#dce7ef;background:#ffffffed;box-shadow:0 7px 18px #324b6418}
+html[data-theme="light"] .network-node b{color:#23354c}
+html[data-theme="light"] .network-node small{color:#65758a}
+html[data-theme="light"] .node-icon{background:#e5f4fa;color:#1683ad}
+html[data-theme="light"] .node-inventory .node-icon{background:#ebeffb;color:#5878d0}
+html[data-theme="light"] .node-supplier .node-icon{background:#f0ecfb;color:#795dc3}
+html[data-theme="light"] .node-logistics .node-icon{background:#e5f5ee;color:#328c6c}
+html[data-theme="light"] .visual-insight{background:#f5f9fc;border-color:#e2eaf1}
+html[data-theme="light"] .insight-glyph{background:#e2f4fa;color:#1683ad}
+html[data-theme="light"] .visual-insight strong{color:#52647b}
+html[data-theme="light"] .visual-insight span{color:#1e3047}
+html[data-theme="light"] .visual-insight span i{color:#6b7a8e}
+html[data-theme="light"] .story-controls button span{background:#c9d6e2}
+html[data-theme="light"] .story-controls button.active span{background:#1297c4}
+html[data-theme="light"] .story-controls>span{color:#68768c}
+@keyframes story-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes login-card-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes route-flow{to{stroke-dashoffset:-66}}
+@keyframes hub-glow{0%,100%{box-shadow:0 0 0 8px #18344b55,0 0 25px #33b2df1a}50%{box-shadow:0 0 0 11px #18344b44,0 0 42px #33b2df44}}
+@keyframes node-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(max-width:1100px){.login-card{margin-right:5%;width:380px}.story-copy h2{font-size:24px}.network-node{width:115px}.node-demand,.node-supplier{left:2%}.node-inventory,.node-logistics{right:2%}}
+@media(max-width:900px){.login-page{grid-template-columns:1fr;grid-template-rows:auto auto;padding-top:90px}.login-header{left:20px;right:20px;top:18px}.login-card{justify-self:center;align-self:center;width:min(460px,calc(100% - 32px));margin:0}.login-side{display:flex;min-height:510px;padding:35px 20px 28px}.story-copy,.story-controls{width:min(520px,100%)}.story-copy h2{font-size:27px}}
+@media(max-width:640px){.login-header{left:14px;right:14px}.login-brand{left:auto}.login-brand strong{font-size:16px}.login-brand span{font-size:9px}.login-theme-toggle{height:32px;padding:0 8px;font-size:9px}.login-page{padding-top:78px}.login-card{padding:24px 20px}.login-side{min-height:440px;padding:28px 14px 80px}.story-copy h2{font-size:23px;margin:9px 0 6px}.story-copy p{font-size:11px;line-height:1.6}.story-visual{margin-top:15px}.network-art{height:190px}.network-node{width:103px;padding-left:28px;min-height:42px}.network-node b{font-size:7px}.network-node small{font-size:6px}.node-demand,.node-supplier{left:2%;}.node-inventory,.node-logistics{right:2%}.network-hub{width:78px;height:78px}.network-lines{transform:scaleY(.9)}.story-controls{margin-top:9px}.story-controls>span{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.login-card,.story-copy,.story-visual,.network-hub,.network-node,.route-one,.route-two,.route-three,.route-four{animation:none!important}.login-theme-toggle,.account-switch button,.story-controls button span{transition:none!important}}

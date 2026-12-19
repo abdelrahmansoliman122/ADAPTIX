@@ -4,7 +4,7 @@ import {
   Activity, BarChart3, Bell, Building2, ChevronDown, CircleHelp, ClipboardCheck,
   Database, Download, FileText, Gauge, GitBranch, Layers3, LayoutDashboard, LogOut,
   Package, Search, Settings as SettingsIcon, ShoppingCart, Truck, Users, Workflow,
-  Warehouse, Zap, ArrowRight, BrainCircuit, Check, Sun, Moon,
+  Warehouse, Zap, ArrowRight, BrainCircuit, Check, Sun, Moon, Store, Sparkles,
   RefreshCw, SlidersHorizontal, UploadCloud, X
 } from 'lucide-react'
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Legend, Line, LineChart,
@@ -38,6 +38,33 @@ const nav = [
   ['Help & Support', 'help', CircleHelp],
 ] as const
 
+const loginStories = [
+  {
+    label: '01 · SEE THE SIGNAL',
+    title: 'Ramadan is ten days away.',
+    body: 'Demand for milk and dates is climbing across eight Cairo stores. ADAPTIX spots the change before shelves run low.',
+    metric: '+20%',
+    metricLabel: 'forecast demand',
+    tag: 'DEMAND AGENT',
+  },
+  {
+    label: '02 · FIND THE BALANCE',
+    title: 'Move what you already have.',
+    body: 'One store is running short while another has excess. The Inventory Agent finds a transfer before recommending a new purchase.',
+    metric: '840',
+    metricLabel: 'units to rebalance',
+    tag: 'INVENTORY AGENT',
+  },
+  {
+    label: '03 · MAKE ONE DECISION',
+    title: 'Four agents. One clear plan.',
+    body: 'Suppliers, routes, cost and service level are weighed together. A manager reviews the high-impact action before ERP write-back.',
+    metric: '98.1%',
+    metricLabel: 'expected service',
+    tag: 'SHARED COORDINATOR',
+  },
+]
+
 function readJson<T>(key: string, fallback: T): T {
   try { return JSON.parse(localStorage.getItem(key) || '') as T } catch { return fallback }
 }
@@ -48,10 +75,14 @@ function App() {
   const [role, setRole] = useState<'super_admin' | 'company_admin'>(() =>
     localStorage.getItem('adaptix_role') === 'super_admin' ? 'super_admin' : 'company_admin'
   )
+  const [theme, setTheme] = useState<'dark' | 'light'>(() =>
+    localStorage.getItem('adaptix_theme') === 'dark' ? 'dark' : 'light'
+  )
 
   useEffect(() => {
-    document.documentElement.dataset.theme = localStorage.getItem('adaptix_theme') === 'dark' ? 'dark' : 'light'
-  }, [])
+    document.documentElement.dataset.theme = theme
+    localStorage.setItem('adaptix_theme', theme)
+  }, [theme])
 
   useEffect(() => {
     const guard = (event: StorageEvent) => {
@@ -61,7 +92,7 @@ function App() {
     return () => window.addEventListener('storage', guard)
   }, [])
 
-  if (!loggedIn) return <Login onLogin={(selectedRole) => {
+  if (!loggedIn) return <Login theme={theme} onThemeToggle={() => setTheme(theme === 'dark' ? 'light' : 'dark')} onLogin={(selectedRole) => {
     localStorage.setItem('adaptix_session', 'active')
     localStorage.setItem('adaptix_role', selectedRole)
     setRole(selectedRole)
@@ -71,17 +102,24 @@ function App() {
 
   return (
     <HashRouter>
-      <Shell role={role} onLogout={() => { localStorage.removeItem('adaptix_session'); localStorage.removeItem('adaptix_role'); setLoggedIn(false) }} />
+      <Shell role={role} theme={theme} onThemeToggle={() => setTheme(theme === 'dark' ? 'light' : 'dark')} onLogout={() => { localStorage.removeItem('adaptix_session'); localStorage.removeItem('adaptix_role'); setLoggedIn(false) }} />
     </HashRouter>
   )
 }
 
-function Login({ onLogin }: { onLogin: (role: 'super_admin' | 'company_admin') => void }) {
+function Login({ theme, onThemeToggle, onLogin }: { theme: 'dark' | 'light'; onThemeToggle: () => void; onLogin: (role: 'super_admin' | 'company_admin') => void }) {
   const [email, setEmail] = useState('manager@cairofoods.demo')
   const [password, setPassword] = useState('demo123')
   const [error, setError] = useState('')
   const [forgot, setForgot] = useState(false)
   const [accountMode, setAccountMode] = useState<'company_admin' | 'super_admin'>('company_admin')
+  const [storyIndex, setStoryIndex] = useState(0)
+  const story = loginStories[storyIndex]
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = window.setInterval(() => setStoryIndex(index => (index + 1) % loginStories.length), 7000)
+    return () => window.clearInterval(timer)
+  }, [])
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!email || password.length < 6) { setError('Enter a valid email and password with at least 6 characters.'); return }
@@ -95,10 +133,16 @@ function Login({ onLogin }: { onLogin: (role: 'super_admin' | 'company_admin') =
   }
   return (
     <main className="login-page">
-      <div className="login-brand">
-        <div className="brand-mark"><BrainCircuit size={26}/></div>
-        <div><strong>ADAPTIX</strong><span>The AI Brain for Supply Chains</span></div>
-      </div>
+      <header className="login-header">
+        <div className="login-brand">
+          <div className="brand-mark"><BrainCircuit size={26}/></div>
+          <div><strong>ADAPTIX</strong><span>The AI Brain for Supply Chains</span></div>
+        </div>
+        <button className="login-theme-toggle" onClick={onThemeToggle} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
+          {theme === 'dark' ? <Sun size={16}/> : <Moon size={16}/>}
+          <span>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
+        </button>
+      </header>
       <section className="login-card">
         {forgot ? (
           <>
@@ -114,21 +158,45 @@ function Login({ onLogin }: { onLogin: (role: 'super_admin' | 'company_admin') =
             <p className="muted">Manage decisions across your supply chain.</p>
             <form onSubmit={submit}>
               <div className="account-switch">
-                <button type="button" className={accountMode === 'company_admin' ? 'active' : ''} onClick={() => selectAccount('company_admin')}>صاحب الشركة</button>
-                <button type="button" className={accountMode === 'super_admin' ? 'active' : ''} onClick={() => selectAccount('super_admin')}>مالك المشروع</button>
+                <button type="button" className={accountMode === 'company_admin' ? 'active' : ''} onClick={() => selectAccount('company_admin')}>Manager</button>
+                <button type="button" className={accountMode === 'super_admin' ? 'active' : ''} onClick={() => selectAccount('super_admin')}>Admin</button>
               </div>
               <label>Email address<input type="email" value={email} onChange={e => setEmail(e.target.value)}/></label>
               <label>Password<div className="password-row"><input type="password" value={password} onChange={e => setPassword(e.target.value)} /><button type="button" onClick={() => setForgot(true)}>Forgot?</button></div></label>
               {error && <div className="form-error">{error}</div>}
               <button className="primary full" type="submit">Sign in <ArrowRight size={16}/></button>
             </form>
-            <div className="demo-account"><strong>Demo accounts</strong><span>Company owner: manager@cairofoods.demo · demo123</span><span>Project admin: admin@adaptix.demo · demo123</span></div>
+            <div className="demo-account"><strong>Demo accounts</strong><span>Manager: manager@cairofoods.demo · demo123</span><span>Admin: admin@adaptix.demo · demo123</span></div>
           </>
         )}
       </section>
       <div className="login-side">
-        <div className="orbit"><div className="orbit-core"><BrainCircuit size={38}/></div></div>
-        <blockquote>“From fragmented signals to one coordinated decision.”</blockquote>
+        <div className="story-copy" key={storyIndex}>
+          <div className="story-eyebrow"><Sparkles size={13}/>{story.label}</div>
+          <h2>{story.title}</h2>
+          <p>{story.body}</p>
+        </div>
+        <div className="story-visual" aria-label="Illustration of the ADAPTIX supply-chain network in Cairo">
+          <div className="visual-top"><span><i/> RAMADAN DEMO</span><span>CAIRO · EGP</span></div>
+          <div className="network-art">
+            <svg className="network-lines" viewBox="0 0 520 230" role="presentation" aria-hidden="true">
+              <path className="route route-one" d="M253 108 C184 86 130 63 77 48"/>
+              <path className="route route-two" d="M263 111 C345 72 390 67 448 54"/>
+              <path className="route route-three" d="M254 121 C194 165 130 176 78 187"/>
+              <path className="route route-four" d="M271 120 C339 158 389 177 446 184"/>
+            </svg>
+            <div className="network-hub"><BrainCircuit size={25}/><span>ADAPTIX</span><small>DECISION LAYER</small></div>
+            <div className="network-node node-demand"><span className="node-icon"><Activity size={15}/></span><b>Demand</b><small>+20% signal</small></div>
+            <div className="network-node node-inventory"><span className="node-icon"><Package size={15}/></span><b>Inventory</b><small>840 to move</small></div>
+            <div className="network-node node-supplier"><span className="node-icon"><Store size={15}/></span><b>Suppliers</b><small>4 offers scored</small></div>
+            <div className="network-node node-logistics"><span className="node-icon"><Truck size={15}/></span><b>Logistics</b><small>24 routes checked</small></div>
+          </div>
+          <div className="visual-insight"><div className="insight-glyph"><Sparkles size={15}/></div><div><strong>{story.tag}</strong><span>{story.metric} <i>{story.metricLabel}</i></span></div><span className="insight-live">LIVE</span></div>
+        </div>
+        <div className="story-controls" aria-label="Project story slides">
+          {loginStories.map((item, index) => <button key={item.label} className={index === storyIndex ? 'active' : ''} aria-label={`Show story ${index + 1}`} aria-pressed={index === storyIndex} onClick={() => setStoryIndex(index)}><span/></button>)}
+          <span>Signals → stock → decisions</span>
+        </div>
       </div>
     </main>
   )
@@ -165,17 +233,10 @@ function Onboarding({ onFinish }: { onFinish: () => void }) {
   )
 }
 
-function Shell({ role, onLogout }: { role: 'super_admin' | 'company_admin'; onLogout: () => void }) {
+function Shell({ role, theme, onThemeToggle, onLogout }: { role: 'super_admin' | 'company_admin'; theme: 'dark' | 'light'; onThemeToggle: () => void; onLogout: () => void }) {
   const [collapsed, setCollapsed] = useState(false)
   const [demo, setDemo] = useState(true)
-  const [theme, setTheme] = useState<'dark' | 'light'>(() =>
-    localStorage.getItem('adaptix_theme') === 'dark' ? 'dark' : 'light'
-  )
   const visibleNav = role === 'super_admin' ? nav : nav.filter(([, path]) => path !== 'platform')
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    localStorage.setItem('adaptix_theme', theme)
-  }, [theme])
   return (
     <div className={`${collapsed ? 'app-shell collapsed' : 'app-shell'} theme-${theme}`}>
       <aside className="sidebar">
@@ -188,7 +249,7 @@ function Shell({ role, onLogout }: { role: 'super_admin' | 'company_admin'; onLo
           <div className="company-switch"><div className="company-avatar">{role === 'super_admin' ? 'AX' : 'CF'}</div><div><strong>{role === 'super_admin' ? 'ADAPTIX Platform' : 'Cairo Foods Retail'}</strong><span>{role === 'super_admin' ? 'Super Admin workspace' : 'EGP · Egypt'}</span></div><ChevronDown size={15}/></div>
           <div className="top-actions">
             {demo && <button className="demo-toggle" onClick={() => setDemo(false)}><span/> Demo mode <X size={13}/></button>}
-            <button className="theme-toggle" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
+            <button className="theme-toggle" onClick={onThemeToggle} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
               {theme === 'dark' ? <Sun size={16}/> : <Moon size={16}/>}
               <span>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
             </button>
