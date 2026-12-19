@@ -10,6 +10,7 @@ npm run dev
 ```
 
 Open `http://localhost:5173`. The Express API runs on `http://localhost:3001`.
+Use the theme control in the top bar to switch between Light and Dark mode; the choice is saved in browser storage.
 
 ## GitHub Pages demo
 

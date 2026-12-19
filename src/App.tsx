@@ -4,7 +4,7 @@ import {
   Activity, BarChart3, Bell, Building2, ChevronDown, CircleHelp, ClipboardCheck,
   Database, Download, FileText, Gauge, GitBranch, Layers3, LayoutDashboard, LogOut,
   Package, Search, Settings as SettingsIcon, ShoppingCart, Truck, Users, Workflow,
-  Warehouse, Zap, ArrowRight, BrainCircuit, Check,
+  Warehouse, Zap, ArrowRight, BrainCircuit, Check, Sun, Moon,
   RefreshCw, SlidersHorizontal, UploadCloud, X
 } from 'lucide-react'
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Legend, Line, LineChart,
@@ -48,6 +48,10 @@ function App() {
   const [role, setRole] = useState<'super_admin' | 'company_admin'>(() =>
     localStorage.getItem('adaptix_role') === 'super_admin' ? 'super_admin' : 'company_admin'
   )
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = localStorage.getItem('adaptix_theme') === 'light' ? 'light' : 'dark'
+  }, [])
 
   useEffect(() => {
     const guard = (event: StorageEvent) => {
@@ -164,9 +168,16 @@ function Onboarding({ onFinish }: { onFinish: () => void }) {
 function Shell({ role, onLogout }: { role: 'super_admin' | 'company_admin'; onLogout: () => void }) {
   const [collapsed, setCollapsed] = useState(false)
   const [demo, setDemo] = useState(true)
+  const [theme, setTheme] = useState<'dark' | 'light'>(() =>
+    localStorage.getItem('adaptix_theme') === 'light' ? 'light' : 'dark'
+  )
   const visibleNav = role === 'super_admin' ? nav : nav.filter(([, path]) => path !== 'platform')
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    localStorage.setItem('adaptix_theme', theme)
+  }, [theme])
   return (
-    <div className={collapsed ? 'app-shell collapsed' : 'app-shell'}>
+    <div className={`${collapsed ? 'app-shell collapsed' : 'app-shell'} theme-${theme}`}>
       <aside className="sidebar">
         <div className="brand"><div className="brand-mark"><BrainCircuit size={21}/></div>{!collapsed && <div><strong>ADAPTIX</strong><span>Supply Intelligence</span></div>}</div>
         <nav>{visibleNav.map(([label, path, Icon]) => <NavLink key={path} to={`/${path}`} title={collapsed ? label : undefined}><Icon size={18}/>{!collapsed && <span>{label}</span>}{path === 'approvals' && !collapsed && <b className="nav-count">3</b>}</NavLink>)}</nav>
@@ -177,6 +188,10 @@ function Shell({ role, onLogout }: { role: 'super_admin' | 'company_admin'; onLo
           <div className="company-switch"><div className="company-avatar">{role === 'super_admin' ? 'AX' : 'CF'}</div><div><strong>{role === 'super_admin' ? 'ADAPTIX Platform' : 'Cairo Foods Retail'}</strong><span>{role === 'super_admin' ? 'Super Admin workspace' : 'EGP · Egypt'}</span></div><ChevronDown size={15}/></div>
           <div className="top-actions">
             {demo && <button className="demo-toggle" onClick={() => setDemo(false)}><span/> Demo mode <X size={13}/></button>}
+            <button className="theme-toggle" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
+              {theme === 'dark' ? <Sun size={16}/> : <Moon size={16}/>}
+              <span>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
+            </button>
             <button className="icon-button" title="Search"><Search size={18}/></button>
             <button className="icon-button notification" title="Notifications"><Bell size={18}/><i/></button>
             <button className="profile" onClick={onLogout}><div className="profile-avatar">{role === 'super_admin' ? 'AA' : 'AM'}</div><div><strong>{role === 'super_admin' ? 'ADAPTIX Admin' : 'Ahmed Mostafa'}</strong><span>{role === 'super_admin' ? 'Project Super Admin' : 'Company Admin'}</span></div><LogOut size={15}/></button>
@@ -443,8 +458,8 @@ function Platform() {
         company.name,
         company.country,
         String(company.users),
-        <span className={`badge ${company.status === 'Active' ? 'low' : 'medium'}`}>{company.status}</span>,
-        <button className="table-action" onClick={() => setNotice(`${company.name} selected for project-admin management.`)}>Manage</button>
+        <span key="status" className={`badge ${company.status === 'Active' ? 'low' : 'medium'}`}>{company.status}</span>,
+        <button key="action" className="table-action" onClick={() => setNotice(`${company.name} selected for project-admin management.`)}>Manage</button>
       ])}/>
     </Card>
   </>
